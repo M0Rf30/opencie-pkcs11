@@ -633,7 +633,7 @@ TEST_CASE("ReadDappPubKey rejects out-of-range RSA keys", "[ias][cp03]") {
   }
 }
 
-// CP-04: SOD verification enforces digests, signer identity and SHA-1 ban.
+// CP-04: SOD verification enforces digests and signer identity.
 
 namespace {
 
@@ -722,7 +722,8 @@ TEST_CASE("LDSSecurityObject digests must match the files read",
   }
 }
 
-TEST_CASE("VerificaSOD rejects a SHA-1 signature algorithm", "[ias][cp04]") {
+TEST_CASE("VerificaSOD accepts SHA-1 and SHA-256 RSA signature algorithms",
+          "[ias][cp04]") {
   const Bytes oidSignedData = {0x2A, 0x86, 0x48, 0x86, 0xF7,
                                0x0D, 0x01, 0x07, 0x02};
   const Bytes oidLds = {0x67, 0x81, 0x08, 0x01, 0x01, 0x01};
@@ -765,11 +766,20 @@ TEST_CASE("VerificaSOD rejects a SHA-1 signature algorithm", "[ias][cp04]") {
 
   std::map<uint8_t, ByteDynArray> hashes = HostDigests({{0xA1, Digest32(1)}});
 
-  SECTION("sha1WithRSAEncryption") {
+  SECTION("sha1WithRSAEncryption gets past the algorithm check") {
+    // Older Gemalto CIEs sign the SOD with RSA/SHA-1.
     Bytes sod = buildSod(oidSha1WithRsa);
     CHECK_THROWS_WITH(
         IAS::VerificaSOD(ByteArray(sod.data(), sod.size()), hashes),
-        Catch::Matchers::ContainsSubstring("SHA-1"));
+        Catch::Matchers::ContainsSubstring("does not match"));
+  }
+  SECTION("other signature algorithms are rejected") {
+    const Bytes oidMd5WithRsa = {0x2A, 0x86, 0x48, 0x86, 0xF7,
+                                 0x0D, 0x01, 0x01, 0x04};
+    Bytes sod = buildSod(oidMd5WithRsa);
+    CHECK_THROWS_WITH(
+        IAS::VerificaSOD(ByteArray(sod.data(), sod.size()), hashes),
+        Catch::Matchers::ContainsSubstring("Digest algorithm not valid"));
   }
   SECTION("sha256WithRSAEncryption gets past the algorithm check") {
     // The messageDigest attribute does not match the content digest, so the

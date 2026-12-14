@@ -18,6 +18,7 @@
 #include "crypto/des3.h"
 #include "crypto/mac.h"
 #include "crypto/rsa.h"
+#include "crypto/sha1.h"
 #include "crypto/sha256.h"
 #include "crypto/sha512.h"
 #include "csp/csca_certs.h"
@@ -1906,9 +1907,11 @@ void IAS::VerificaSOD(const ByteArray &SOD,
   uint8_t OID_RSAwithSHA1[] = {0x2a, 0x86, 0x48, 0x86, 0xf7,
                                0x0d, 0x01, 0x01, 0x05};
   auto &digestAlgo = temp3.Child(4, 0x30).Child(0, 06).content;
-  if (digestAlgo == VarToByteArray(OID_RSAwithSHA1))
-    throw logged_error("VerificaSOD - SHA-1 signatures are not accepted");
-  if (digestAlgo != VarToByteArray(OID_RSAwithSHA256))
+  // Older Gemalto CIEs carry a Document Signer signature made with
+  // RSA/SHA-1 over SHA-256 signed attributes. Those cards cannot be
+  // re-issued in the field and the official middleware accepts them.
+  const bool isSHA1 = digestAlgo == VarToByteArray(OID_RSAwithSHA1);
+  if (!isSHA1 && digestAlgo != VarToByteArray(OID_RSAwithSHA256))
     throw logged_error("VerificaSOD - Digest algorithm not valid");
 
   CASNTag &signature = temp3.Child(5, 04);
@@ -1957,14 +1960,19 @@ void IAS::VerificaSOD(const ByteArray &SOD,
       static_cast<int>(signerInfo.tags[signerInfo.tags.size() - 1]->endPos -
                        signerInfo.tags[0]->startPos));
 
-  CSHA256 sha256_2;
-  decryptedSignature =
-      ByteDynArray(decryptedSignature.mid(RemoveSha256(decryptedSignature)));
-
   ByteDynArray toSignBa = toSign.getASN1Tag(0x31);
   ByteArray ba(toSignBa.data(), toSignBa.size());
 
-  ByteDynArray digestSignature = sha256_2.Digest(ba);
+  ByteDynArray digestSignature;
+  if (isSHA1) {
+    decryptedSignature =
+        ByteDynArray(decryptedSignature.mid(RemoveSha1(decryptedSignature)));
+    digestSignature = CSHA1().Digest(ba);
+  } else {
+    decryptedSignature =
+        ByteDynArray(decryptedSignature.mid(RemoveSha256(decryptedSignature)));
+    digestSignature = CSHA256().Digest(ba);
+  }
   if (digestSignature != decryptedSignature)
     throw logged_error("VerificaSOD - SOD sign not valid");
 
