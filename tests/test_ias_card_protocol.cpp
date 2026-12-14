@@ -722,7 +722,8 @@ TEST_CASE("LDSSecurityObject digests must match the files read",
   }
 }
 
-TEST_CASE("VerificaSOD accepts SHA-1 and SHA-256 RSA signature algorithms", "[ias][cp04]") {
+TEST_CASE("VerificaSOD accepts SHA-1 and SHA-256 RSA signature algorithms",
+          "[ias][cp04]") {
   const Bytes oidSignedData = {0x2A, 0x86, 0x48, 0x86, 0xF7,
                                0x0D, 0x01, 0x07, 0x02};
   const Bytes oidLds = {0x67, 0x81, 0x08, 0x01, 0x01, 0x01};
