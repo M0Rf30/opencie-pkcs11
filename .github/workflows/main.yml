@@ -59,7 +59,7 @@ jobs:
 
       - run: pip install "meson==1.12.0" "ninja==1.13.0"
 
-      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
           key: codeql
 
@@ -122,7 +122,7 @@ jobs:
 
       - run: pip install "meson==1.12.0" "ninja==1.13.0"
 
-      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
           key: test
 
@@ -165,7 +165,7 @@ jobs:
 
       - run: pip install "meson==1.12.0" "ninja==1.13.0"
 
-      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
           key: tsan
 
@@ -210,7 +210,7 @@ jobs:
 
       - run: pip install "meson==1.12.0" "ninja==1.13.0"
 
-      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
           key: linux
 
@@ -312,7 +312,7 @@ jobs:
 
       - run: pip install "meson==1.12.0" "ninja==1.13.0"
 
-      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
           key: linux-arm64
 
@@ -362,7 +362,7 @@ jobs:
 
       - run: pip install "meson==1.12.0" "ninja==1.13.0"
 
-      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
           key: windows
 
@@ -454,7 +454,7 @@ jobs:
 
       - run: pip install "meson==1.12.0" "ninja==1.13.0"
 
-      - uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
+      - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
           key: macos
 
