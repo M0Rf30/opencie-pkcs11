@@ -108,7 +108,7 @@ static CK_RV on_sign_done(int ret) {
 
 CK_RV rv = cie_sign(
     "input.pdf",          // input file
-    "PDF",                // signature type
+    "pdf",                // signature type
     "12345678",           // PIN
     "1234567890123456",   // PAN
     0,                    // page (0-based)

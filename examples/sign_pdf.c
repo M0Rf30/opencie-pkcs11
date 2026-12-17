@@ -43,7 +43,7 @@ int main(int argc, char* argv[]) {
   printf("Signing %s -> %s\n", in_pdf, out_pdf);
 
   CK_RV rv = cie_sign(in_pdf,  /* input file path  */
-                      "PDF",   /* signature type   */
+                      "pdf",   /* signature type   */
                       pin,     /* card PIN         */
                       pan,     /* card PAN         */
                       0,       /* page index       */

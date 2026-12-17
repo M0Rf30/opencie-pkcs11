@@ -100,7 +100,7 @@ COMPLETED_CALLBACK(pan, name, serial)
 
 ```
 Application
-  │  cie_sign(inPath, "PDF", pin, pan, ...)
+  │  cie_sign(inPath, "pdf", pin, pan, ...)
   ▼
 pkcs11/sign/cie_sign.cpp
   │
