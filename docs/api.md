@@ -168,7 +168,7 @@ CK_RV cie_get_certificate(const char* pan,
 
 ### `cie_sign`
 
-Sign a PDF file or produce a P7M envelope using the enrolled CIE card.
+Sign a PDF or XML file, or produce a P7M envelope, using the enrolled CIE card.
 
 ```c
 CK_RV cie_sign(const char* inFilePath,
@@ -187,7 +187,7 @@ CK_RV cie_sign(const char* inFilePath,
 | Parameter | Description |
 |-----------|-------------|
 | `inFilePath` | Path to the input file |
-| `type` | `"PDF"` for PDF signatures, `"P7M"` for CMS/PKCS#7 envelopes |
+| `type` | `"pdf"` (PAdES), `"xml"` (XAdES) or `"p7m"` (CAdES envelope). Case-sensitive; any other value is treated as `"p7m"` |
 | `pin` | Card PIN (NUL-terminated) |
 | `pan` | PAN of the enrolled card |
 | `page` | Page index (0-based) for the PDF signature widget |

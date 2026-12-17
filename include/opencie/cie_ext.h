@@ -171,10 +171,11 @@ CK_RV CK_ENTRY cie_unblock_pin(const char* szPUK, const char* szNewPIN,
 // ---------------------------------------------------------------------------
 
 /**
- * Sign a PDF file on behalf of the card identified by @p pan.
+ * Sign a file on behalf of the card identified by @p pan.
  *
- * @param inFilePath        Path to the input PDF file.
- * @param type              Signature type string (e.g. "PDF", "P7M").
+ * @param inFilePath        Path to the input file.
+ * @param type              "pdf" (PAdES), "xml" (XAdES) or "p7m" (CAdES);
+ *                          case-sensitive, any other value is treated as "p7m".
  * @param pin               Card PIN (NUL-terminated).
  * @param pan               PAN of the enrolled card.
  * @param page              Page index (0-based) for the signature widget.
